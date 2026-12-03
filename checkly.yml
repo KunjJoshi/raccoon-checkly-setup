@@ -1,0 +1,33 @@
+name: Checkly
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checkly:
+    runs-on: ubuntu-latest
+    env:
+      CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
+      CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # On every pull request and push: run all checks in Checkly's cloud
+      # Skipped until the CHECKLY_API_KEY and CHECKLY_ACCOUNT_ID secrets are added
+      - name: Test checks
+        if: env.CHECKLY_API_KEY != ''
+        run: npx checkly test --record
+
+      # Only on main, and only if the tests passed: deploy the monitors
+      - name: Deploy checks
+        if: env.CHECKLY_API_KEY != '' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npx checkly deploy --force

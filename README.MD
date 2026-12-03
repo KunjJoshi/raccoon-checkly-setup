@@ -15,6 +15,7 @@ Synthetic monitoring for your Playwright tests and user API endpoints, managed e
 
 ```
 .
+├── .github/workflows/checkly.yml     # Optional CI: test on pull requests, deploy from main
 ├── checkly.config.ts                 # Project settings and defaults
 ├── package.json
 └── __checks__/
@@ -84,6 +85,17 @@ npx checkly test --grep "User"  # by check name
 | Retries for the API checks | `retryStrategy` in `__checks__/api/api-group.check.ts` |
 
 Browser checks use more of your plan's monthly runs than API checks, so keep their frequency in mind if you add many tests.
+
+## Optional: GitHub Actions CI
+
+`.github/workflows/checkly.yml` tests your checks on every pull request and deploys them automatically when changes reach `main`. It's inactive until you add two secrets, so it won't fail if you don't use it.
+
+To turn it on:
+
+1. In Checkly, create an API key in your user settings and copy your account ID from your account settings.
+2. In GitHub, go to **Settings → Secrets and variables → Actions** and add them as `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID`.
+
+Your `AUTH_TOKEN` stays in Checkly; it doesn't need to be added to GitHub. Each CI run uses check runs from your plan.
 
 ## How it handles common problems
 
