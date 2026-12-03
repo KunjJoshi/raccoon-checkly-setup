@@ -92,7 +92,7 @@ Browser checks use more of your plan's monthly runs than API checks, so keep the
 
 To turn it on:
 
-1. In Checkly, create an API key in your user settings and copy your account ID from your account settings.
+1. In Checkly, create an API key in your user settings with a role that can deploy, such as **Read & Write**, and copy your account ID from your account settings. A **Read & Run** key can run the tests but will fail on deploy with `Forbidden`.
 2. In GitHub, go to **Settings → Secrets and variables → Actions** and add them as `CHECKLY_API_KEY` and `CHECKLY_ACCOUNT_ID`.
 
 Your `AUTH_TOKEN` stays in Checkly; it doesn't need to be added to GitHub. Each CI run uses check runs from your plan.
